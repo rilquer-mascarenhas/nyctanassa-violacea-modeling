@@ -45,14 +45,22 @@ Step-by-step of analyzing eBird data (largely based on [Hochachka et al. 2023](h
 
 #### Environmental predictors
 
-- Interesting datasets:
-  - [MODIS](https://lpdaac.usgs.gov/products/mcd12q1v006/)
-  - [PRISM](https://prism.oregonstate.edu/)
-  - [EarthEnv](https://www.earthenv.org/)
+- Climate (temperature and precipitation Patterns)
+  - [Climate Data Store](https://cds.climate.copernicus.eu/datasets/insitu-gridded-observations-global-and-regional?tab=overview)
+  - [CHELSA Monthly](https://www.chelsa-climate.org/datasets/chelsa_monthly)
+  - [TerraClimate](https://www.climatologylab.org/terraclimate.html) from the [Climatology Lab](https://www.climatologylab.org/) at UC Merced
+- Topography
+  - [EarthEnv Topography](https://www.earthenv.org/topography)
+- Land cover
   - [GISA](https://gee-community-catalog.org/projects/gisa/) (Global Impervious Surface Area)
   - [GUE](https://gee-community-catalog.org/projects/gue/) (Global Urban Extent)
 
+Additional datasets:
+- [EarthEnv](https://www.earthenv.org/) - didn't find much on temporal series of climate data
+- [MODIS](https://lpdaac.usgs.gov/products/mcd12q1v006/) - lots can be derived from here, especially land use, but it might be harder to process than GISA
+
 #### Statistical approach
 
-- The first approach that comes to mind is to test models with different combinations of the predictors above, to get a best model to predict some metric of presence for the species. Depending on what metric we use, we will use different types of models. This tutorial has some notes on deriving estimates of and modeling presence/absence, encounter rate and relative abundance. For presence/absence, we could think of a logistic model, while for encounter rate and relative abundance, we may be able to use regression models.
-- Climate, land use and resource availability are the main predictors we are interested in, but there are other types of variation we need to control for. Some that come to mind: sampling effort, habitat heterogeneity.
+- The first approach that comes to mind is to test models with different combinations of the predictors above, to get a best model to predict some metric of presence for the species. Depending on what metric we use, we will use different types of models. [This tutorial](https://ebird.github.io/ebird-best-practices/) has some notes on deriving estimates of and modeling presence/absence, encounter rate and relative abundance. A linear/logistic model (depending on the response) could be used. The tutorial cited seems to use random forest regression, which is another approach.
+- Occupancy modeling through the R package [unmarked](https://doi.org/10.1111/2041-210X.14123) seems to be a standard and straightforward approach. The logic seems to be the same: we test how occupancy probability varies across different predictors.
+- In any case, it sounds like the any of the modeling approaches above (either the more traditional linear/logistic models, or random forest regression, or baking them more formalling into an occupancy model package) are used primarily to detect **what variable (or combination of variables) is driving the occupancy probability of a species**. But the actual verification of whether those variables explain range expansion is done by visualizing how those variables have changed in space over time. Almost like the workflow is: 1) model what variables drive the species occupancy; 2) explore how those variables have changed over space as a way to both explain and predict the species range.
